@@ -11,11 +11,12 @@ The main goal is to practice structured data management, pointers and functions 
 
 | File | Description |
 |---|---|
-| `main.c` | Main program |
-| `player.h` | Structure definition and function prototypes |
+| `main.c` | Main program and menu management |
+| `player.h` | Player structure definition and function prototypes |
 | `player.c` | Player management functions |
-| `.gitignore` | Files excluded from Git |
-
+| `leaderboard.h` | Leaderboard function prototypes |
+| `leaderboard.c` | Leaderboard sorting, searching and display functions |
+| `Makefile` | Project compilation |
 
 ## 👨‍💻 Author
 
