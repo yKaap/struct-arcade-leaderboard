@@ -14,8 +14,6 @@ The main goal is to practice structured data management, pointers and functions 
 | `main.c` | Main program and menu management |
 | `player.h` | Player structure definition and function prototypes |
 | `player.c` | Player management functions |
-| `leaderboard.h` | Leaderboard function prototypes |
-| `leaderboard.c` | Leaderboard sorting, searching and display functions |
 | `Makefile` | Project compilation |
 
 ## 👨‍💻 Author
