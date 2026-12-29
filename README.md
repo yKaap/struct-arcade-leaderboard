@@ -1,108 +1,224 @@
-# Struct Arcade
+# 🎮 Struct Arcade Leaderboard
 
-Struct Arcade is a simple menu-driven C program for managing an arcade player's records. Each record stores a player's nickname, score, reached level, and total playing time in seconds.
+A **Arcade Leaderboard Management System** developed in C.
 
-## Features
+This project was created to practice the use of `typedef struct`, arrays of structures, pointers, functions and sorting algorithms.
 
-- Insert a new player record.
-- Update an existing record when the same nickname is entered and the new result is better.
-- Display all stored player records.
-- Sort the leaderboard by score (highest first).
-- Break score ties by placing the player with the lower playing time first.
-- Search for a player by nickname.
+The program allows users to manage arcade players, store their scores, update records, display rankings and search for individual players.
 
-## Project Structure
+---
 
-```text
-.
-├── main.c       # Main menu and program flow
-├── player.h     # Constants, PlayerRecord structure, and function prototypes
-└── player.c     # Player-management functions
-```
+## 📌 Project Overview
 
-### Module responsibilities
+The Struct Arcade Leaderboard is a console-based application designed to simulate a basic ranking system for an arcade game room.
 
-- **`main.c`**: creates the player array, initializes the player counter, displays the menu, and calls the selected function.
-- **`player.h`**: defines the `PlayerRecord` data type, maximum array size, nickname length, and public function declarations.
-- **`player.c`**: implements insertion/update, leaderboard display, sorting, and nickname search.
+Each player is represented by a structure containing four pieces of information:
 
-## Data Model
+- **Nickname:** The player's username.
+- **Score:** The highest score achieved.
+- **Level:** The highest level reached.
+- **Playing Time:** The total time spent playing, expressed in seconds.
 
-The project uses a `typedef struct` to group all information about one player:
+The program stores players in an array of structures and provides a simple menu to manage the leaderboard.
 
-## Leaderboard Rules
+## ✨ Features
 
-The sorting function uses **selection sort** and applies these rules:
+The application includes four main functions:
 
-1. Higher score comes first.
-2. If two players have the same score, the lower playing time comes first.
+### 1. Insert / Update Player
 
-When an existing nickname is entered again, its record is updated only if the new score is higher, or if the score is equal and the new playing time is lower.
+Allows the user to enter a new player.
 
-## Functions
+If the nickname already exists, the program checks whether the new result is better than the previous record.
 
-| Function | Purpose |
+A record is updated when:
+- The new score is higher.
+- The score is equal, but the playing time is lower.
+
+### 2. Display Leaderboard
+
+Displays all registered players, including:
+- Nickname
+- Score
+- Level
+- Playing time
+
+If no players are registered, the program displays an empty leaderboard message.
+
+### 3. Sort Leaderboard
+
+Players are sorted using the **Selection Sort algorithm**.
+
+The sorting criteria are:
+1. Higher score first.
+2. In case of equal scores, lower playing time first.
+
+### 4. Search Player
+
+Allows the user to search for a player using their nickname.
+
+The program uses the `strcmp()` function to compare nicknames.
+
+If the player is found, their information is displayed. Otherwise, an error message appears.
+
+---
+
+## 🛠️ Technologies and Concepts
+
+This project uses the C programming language and introduces several fundamental programming concepts.
+
+| Concept | Description |
 |---|---|
-| `inserisciGiocatore()` | Adds a player or updates an existing best record. |
-| `stampaClassifica()` | Prints all currently stored records. |
-| `ordinaClassifica()` | Sorts records using the leaderboard rules. |
-| `cercaGiocatore()` | Searches for a record by nickname. |
+| `typedef struct` | Defines a custom player data type. |
+| Arrays of structures | Stores multiple player records. |
+| Pointers | Allows functions to modify the number of registered players and access structures. |
+| Functions | Divides the program into smaller operations. |
+| `strcmp()` | Compares player nicknames. |
+| Selection Sort | Sorts the leaderboard. |
+| Makefile | Simplifies compilation. |
 
-## Build and Run
+---
 
-Compile the source files with a C compiler such as GCC:
-
-```bash
-gcc -Wall -Wextra -std=c11 main.c player.c -o struct-arcade
-```
-
-Run on Linux/macOS:
-
-```bash
-./struct-arcade
-```
-
-Run on Windows (MinGW):
-
-```powershell
-.\struct-arcade.exe
-```
-
-## Usage
-
-When the program starts, it displays a menu:
+## 📁 Project Structure
 
 ```text
-1. Insert or update player
-2. Display leaderboard
-3. Sort leaderboard
-4. Search for player
-0. Exit
+StructArcade/
+│
+├── main.c
+├── player.c
+├── player.h
+├── Makefile
+└── README.md
 ```
 
-Choose an option and follow the prompts. The program stores records in an in-memory array while it is running.
+### File Description
 
-## Technical Concepts
+- **main.c:** Contains the main menu and manages user interaction.
+- **player.c:** Implements all functions for inserting, updating, displaying, sorting and searching players.
+- **player.h:** Defines the `PlayerRecord` structure, constants and function prototypes.
+- **Makefile:** Automates the compilation process.
+- **README.md:** Contains project documentation.
 
-This project demonstrates:
+---
 
-- `typedef struct` and user-defined data types.
-- Arrays of structures.
-- Modular programming with a header (`.h`) and source (`.c`) files.
-- Function prototypes and function implementation.
-- Pointers and passing an integer counter by address.
-- Structure member access with `.` and `->`.
-- String comparison with `strcmp()`.
-- Selection sort and record swapping.
+## 🧱 Data Structure
 
-## Current Limitations
+The project uses the following structure:
 
-- Records are stored only in memory. They are lost when the program exits; file persistence is not implemented in the supplied source files.
-- Input validation is limited. The current code assumes valid numeric input for score, level, and playing time.
-- Nicknames are read with `%29s`, so they cannot contain spaces.
-- The leaderboard is sorted only when the user selects the sort option.
+```c
+typedef struct {
+    char nickname[MAX_NICKNAME];
+    int punteggio;
+    int livello;
+    int secondiGioco;
+} PlayerRecord;
+```
 
+Each `PlayerRecord` represents one player.
 
-## TEAM
+The leaderboard is stored in an array:
 
-This project is developed by Antonio Apuzzo, Claudio Cutolo and Vincenzo Vaiano
+```c
+PlayerRecord giocatori[MAX_GIOCATORI];
+```
+
+The maximum number of registered players is defined by:
+
+```c
+#define MAX_GIOCATORI 100
+#define MAX_NICKNAME 30
+```
+
+---
+
+## ⚙️ Compilation and Execution
+
+### Requirements
+
+To compile the project, you need:
+
+- GCC (GNU Compiler Collection)
+- Make
+- A Linux terminal or WebVM environment
+
+### Compile with Makefile
+
+Open the terminal inside the project directory and run:
+
+```bash
+make
+```
+
+This command compiles `main.c` and `player.c` and generates the executable named `arcade`.
+
+### Run the Program
+
+On Linux or WebVM:
+
+```bash
+./arcade
+```
+
+### Clean Compiled Files
+
+To remove the executable:
+
+```bash
+make clean
+```
+
+### Manual Compilation
+
+Alternatively, you can compile the project without Make:
+
+```bash
+gcc main.c player.c -o arcade
+```
+
+---
+
+## 🖥️ Program Menu
+
+When the application starts, the following menu is displayed:
+
+```text
+-----STRUCT ARCADE LEADERBOARD-----
+
+1. Insert/Update Player
+2. Display Leaderboard
+3. Sort Leaderboard
+4. Search Player
+0. Exit
+
+Choice:
+```
+
+The user can select an option by entering its corresponding number.
+
+---
+
+## 📊 Sorting Logic
+
+The leaderboard uses Selection Sort to organize player records.
+
+The algorithm searches for the player with the highest score in the unsorted portion of the array and moves that player into the correct position.
+
+When two players have the same score, the player with the lower playing time is placed first.
+
+**Time complexity:** O(n²), where n is the number of players.
+
+---
+
+## 👨‍💻 Author
+
+**Antonio Apuzzo, Vincenzo Vaiano, Claudio Cutolo**
+
+A programming project developed for educational purposes.
+
+**Language:** C  
+**Project:** Struct Arcade Leaderboard  
+**Version:** 1.0
+
+---
+
+*Thanks for checking out this project!* 🎮
